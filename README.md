@@ -18,6 +18,12 @@ A simple options page is included.
     - `https://x.com/elonmusk/status/1519480761749016577`
     - `https://x.com/i/status/1519480761749016577`
 
+## Keyboard shortcut
+
+The current page can also be archived with a keyboard shortcut (default: `Alt+Shift+G`).
+The shortcut can be changed or disabled via
+**about:addons → ⚙ → Manage Extension Shortcuts**.
+
 ## Temporary installation in Firefox
 
 1. Open `about:debugging#/runtime/this-firefox`

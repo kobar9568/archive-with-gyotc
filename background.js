@@ -1,5 +1,6 @@
 const MENU_ID = "archive-with-gyotc";
 const MENU_TITLE = "Archive with gyotc";
+const COMMAND_NAME = "archive-current-page";
 const DEFAULT_SETTINGS = {
   replaceTweetUsernameWithI: false,
   trimBirdwatchQueryParams: true,
@@ -122,12 +123,7 @@ browser.runtime.onStartup.addListener(() => {
   ensureMenu();
 });
 
-browser.contextMenus.onClicked.addListener(async (info, tab) => {
-  if (info.menuItemId !== MENU_ID) {
-    return;
-  }
-
-  const pageUrl = info.pageUrl;
+async function archivePage(pageUrl, tab) {
   if (!pageUrl) {
     return;
   }
@@ -156,6 +152,32 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
   }
 
   browser.tabs.create(createProperties);
+}
+
+browser.contextMenus.onClicked.addListener(async (info, tab) => {
+  if (info.menuItemId !== MENU_ID) {
+    return;
+  }
+
+  await archivePage(info.pageUrl, tab);
+});
+
+browser.commands.onCommand.addListener(async (command, tab) => {
+  if (command !== COMMAND_NAME) {
+    return;
+  }
+
+  let activeTab = tab;
+  if (!activeTab || !activeTab.url) {
+    const [queriedTab] = await browser.tabs.query({ active: true, currentWindow: true });
+    activeTab = queriedTab;
+  }
+
+  if (!activeTab) {
+    return;
+  }
+
+  await archivePage(activeTab.url, activeTab);
 });
 
 ensureMenu();

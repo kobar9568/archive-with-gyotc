@@ -3,9 +3,17 @@
   "name": "Archive with gyotc",
   "version": "1.0.2",
   "description": "Adds a context menu item that opens https://gyo.tc/<current-page-url> in a new tab.",
-  "permissions": ["contextMenus", "storage"],
+  "permissions": ["contextMenus", "storage", "activeTab"],
   "background": {
     "scripts": ["background.js"]
+  },
+  "commands": {
+    "archive-current-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Archive the current page with gyotc"
+    }
   },
   "options_ui": {
     "page": "options.html",
