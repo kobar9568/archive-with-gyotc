@@ -20,7 +20,7 @@ A simple options page is included.
 
 ## Keyboard shortcut
 
-The current page can also be archived with a keyboard shortcut (default: `Alt+Shift+G`).
+The current page can also be archived with a keyboard shortcut (default: `Ctrl+Alt+Q`).
 The shortcut can be changed or disabled via
 **about:addons → ⚙ → Manage Extension Shortcuts**.
 

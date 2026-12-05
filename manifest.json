@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Archive with gyotc",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Adds a context menu item that opens https://gyo.tc/<current-page-url> in a new tab.",
   "permissions": ["contextMenus", "storage", "activeTab"],
   "background": {
@@ -10,7 +10,7 @@
   "commands": {
     "archive-current-page": {
       "suggested_key": {
-        "default": "Alt+Shift+G"
+        "default": "Ctrl+Alt+Q"
       },
       "description": "Archive the current page with gyotc"
     }
